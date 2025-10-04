@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard User - TENNESA</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tabs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #eee;
+    }
+    .tab {
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .tab.active {
+      border-bottom: 3px solid #000;
+      color: #000;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .form-grid input, .form-grid select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .status {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .status.available { background:#e8f7ed; color:#0a9b3b; }
+    .status.full { background:#fbeaea; color:#d60000; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">🎾 TENNESA</div>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="user.html">Dashboard</a>
+    <a href="#">Tentang</a>
+  </nav>
+  <div class="auth-btn"></div>
+</header>
+
+<section class="dashboard">
+  <h2>Dashboard User</h2>
+  <p>Selamat datang, John Doe!</p>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="reservasi">📅 Reservasi</div>
+    <div class="tab" data-tab="profil">👤 Profil</div>
+    <div class="tab" data-tab="riwayat">🕑 Riwayat</div>
+    <div class="tab" data-tab="notifikasi">🔔 Notifikasi</div>
+    <div class="tab" data-tab="pembayaran">💳 Pembayaran</div>
+  </div>
+
+  <!-- Reservasi -->
+  <div class="tab-content active" id="reservasi">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <h3>Buat Reservasi Baru</h3>
+        <form class="form-grid">
+          <label>Tanggal</label>
+          <input type="date" required>
+          
+          <label>Lapangan</label>
+          <select>
+            <option>Pilih lapangan</option>
+            <option>Lapangan A</option>
+            <option>Lapangan B</option>
+            <option>Lapangan C</option>
+          </select>
+
+          <label>Jam Mulai</label>
+          <select>
+            <option>Pilih jam</option>
+            <option>08:00</option>
+            <option>09:00</option>
+            <option>10:00</option>
+            <option>16:00</option>
+          </select>
+
+          <label>Durasi (jam)</label>
+          <select>
+            <option>1 jam</option>
+            <option>2 jam</option>
+            <option>3 jam</option>
+            <option>4 jam</option>
+          </select>
+
+          <label>Metode Pembayaran</label>
+          <select>
+            <option>Pilih metode pembayaran</option>
+            <option>Transfer Bank</option>
+            <option>E-Wallet</option>
+          </select>
+
+          <button type="submit">Buat Reservasi</button>
+        </form>
+      </div>
+
+      <div>
+        <h3>Ketersediaan Lapangan</h3>
+        <div class="court"><strong>Lapangan A</strong> - Rp 150.000/jam <span class="status available">Tersedia</span></div>
+        <div class="court"><strong>Lapangan B</strong> - Rp 120.000/jam <span class="status available">Tersedia</span></div>
+        <div class="court"><strong>Lapangan C</strong> - Rp 100.000/jam <span class="status full">Penuh</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profil -->
+  <div class="tab-content" id="profil">
+    <h3>Profil Saya</h3>
+    <div class="form-grid" style="max-width:500px;">
+      <label>Nama Lengkap</label>
+      <input type="text" value="John Doe">
+
+      <label>No. HP</label>
+      <input type="text" value="08987654321">
+
+      <label>Email</label>
+      <input type="email" value="user@example.com" disabled>
+
+      <label>Role</label>
+      <input type="text" value="user" disabled>
+
+      <button>Simpan Perubahan</button>
+    </div>
+  </div>
+
+  <!-- Riwayat -->
+  <div class="tab-content" id="riwayat">
+    <h3>Riwayat Reservasi</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Lapangan</th>
+          <th>Jam</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01 Okt 2025</td>
+          <td>Lapangan A</td>
+          <td>08:00 - 09:00</td>
+          <td><span style="color:green;">Selesai</span></td>
+        </tr>
+        <tr>
+          <td>25 Sep 2025</td>
+          <td>Lapangan B</td>
+          <td>16:00 - 18:00</td>
+          <td><span style="color:red;">Dibatalkan</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Notifikasi -->
+  <div class="tab-content" id="notifikasi">
+    <h3>Notifikasi</h3>
+    <ul>
+      <li>✅ Reservasi Lapangan A (10 Okt 2025, 16:00) berhasil dikonfirmasi.</li>
+      <li>⚠️ Pembayaran untuk Lapangan B (25 Sep 2025) belum diterima.</li>
+    </ul>
+  </div>
+
+  <!-- Pembayaran -->
+  <div class="tab-content" id="pembayaran">
+    <h3>Metode Pembayaran</h3>
+    <p><strong>Transfer Bank:</strong> BCA 1234567890 a.n. TENNESA</p>
+    <p><strong>E-Wallet:</strong> GoPay, OVO, DANA (dalam pengembangan)</p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll(".tab");
+  const contents = document.querySelectorAll(".tab-content");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      contents.forEach(c => c.classList.remove("active"));
+
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.tab).classList.add("active");
+    });
+  });
+</script>
+</body>
+</html>
